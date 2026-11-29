@@ -11,7 +11,7 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "chat_massage")
+@Table(name = "chat_message")
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
