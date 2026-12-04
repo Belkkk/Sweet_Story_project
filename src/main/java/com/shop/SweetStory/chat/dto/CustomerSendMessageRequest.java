@@ -7,6 +7,6 @@ import jakarta.validation.constraints.Size;
 public record CustomerSendMessageRequest(
         @NotBlank(message = "message must not be empty")
         @Size(max = 2000, message = "message must be under 2000 symbols")
-        String message
+        String content
 ) {
 }

@@ -26,7 +26,7 @@ public class ChatRoom {
     private User customer;
 
     @Column(name = "last_message_at", nullable = false)
-    private LocalDateTime time;
+    private LocalDateTime lastMessageAt;
 
     @Column(name = "unread_by_admin", nullable = false)
     private int unreadByAdmin = 0;
