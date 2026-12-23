@@ -41,16 +41,16 @@ public class ChatService {
     public ChatMessageResponse sendCustomerMessage(String customerEmail, CustomerSendMessageRequest request) {
         String content = normalizeContent(request.content());
         User customer = findUserByEmail(customerEmail);
+        LocalDateTime now = LocalDateTime.now();
 
         ChatRoom room = chatRoomRepository.findByCustomerId(customer.getId())
                 .orElseGet(() -> {
                     ChatRoom newRoom = new ChatRoom();
                     newRoom.setCustomer(customer);
+                    newRoom.setLastMessageAt(now);
                     newRoom.setUnreadByAdmin(0);
                     return chatRoomRepository.save(newRoom);
                 });
-
-        LocalDateTime now = LocalDateTime.now();
 
         ChatMessage message = new ChatMessage();
         message.setContent(content);
